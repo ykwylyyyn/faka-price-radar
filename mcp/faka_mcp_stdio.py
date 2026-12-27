@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Zero-dependency stdio-to-Streamable-HTTP bridge for 卡链通 · 比价雷达 MCP Server.
 
+Supports optional Google-bound personal MCP key via --api-key or FAKA_MCP_KEY env var.
+
 Usage (Claude Desktop / Cursor / Windsurf / Antigravity / any stdio MCP client):
-    python faka_mcp_stdio.py --endpoint https://faka.wawlp.com/mcp
+    FAKA_MCP_KEY=fk_mcp_... python faka_mcp_stdio.py --endpoint https://faka.wawlp.com/mcp
 
 Self-test against live endpoint:
-    python faka_mcp_stdio.py --self-test
+    python faka_mcp_stdio.py --self-test --api-key fk_mcp_...
 """
 
 from __future__ import annotations
@@ -19,23 +21,32 @@ import urllib.request
 from typing import Any
 
 DEFAULT_ENDPOINT = "https://faka.wawlp.com/mcp"
-USER_AGENT = "faka-mcp-stdio/2.0 (+https://faka.wawlp.com/mcp)"
+USER_AGENT = "faka-mcp-stdio/2.1 (+https://faka.wawlp.com/mcp)"
 
 
 class FakaMCPBridge:
-    def __init__(self, endpoint: str, timeout: float = 25.0) -> None:
+    def __init__(self, endpoint: str, api_key: str = "", timeout: float = 25.0) -> None:
         self.endpoint = endpoint.rstrip("/")
+        self.api_key = api_key.strip()
         self.timeout = timeout
         self.session_id: str = ""
+        self.last_auth_status: str = ""
+        self.last_key_prefix: str = ""
 
-    def post_jsonrpc(self, raw_body: bytes) -> tuple[int, bytes]:
+    def _base_headers(self) -> dict[str, str]:
         headers = {
-            "Content-Type": "application/json",
-            "Accept": "application/json, text/event-stream",
             "User-Agent": USER_AGENT,
         }
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
         if self.session_id:
             headers["Mcp-Session-Id"] = self.session_id
+        return headers
+
+    def post_jsonrpc(self, raw_body: bytes) -> tuple[int, bytes]:
+        headers = self._base_headers()
+        headers["Content-Type"] = "application/json"
+        headers["Accept"] = "application/json, text/event-stream"
 
         req = urllib.request.Request(
             self.endpoint,
@@ -48,8 +59,11 @@ class FakaMCPBridge:
                 sid = resp.headers.get("Mcp-Session-Id")
                 if sid:
                     self.session_id = sid.strip()
+                self.last_auth_status = (resp.headers.get("X-MCP-Auth") or "").strip()
+                self.last_key_prefix = (resp.headers.get("X-MCP-Key-Prefix") or "").strip()
                 return resp.status, resp.read()
         except urllib.error.HTTPError as exc:
+            self.last_auth_status = (exc.headers.get("X-MCP-Auth") or "").strip() if exc.headers else ""
             body = exc.read() if exc.fp is not None else b""
             return exc.code, body
 
@@ -58,10 +72,7 @@ class FakaMCPBridge:
             return
         req = urllib.request.Request(
             self.endpoint,
-            headers={
-                "User-Agent": USER_AGENT,
-                "Mcp-Session-Id": self.session_id,
-            },
+            headers=self._base_headers(),
             method="DELETE",
         )
         try:
@@ -140,7 +151,7 @@ class FakaMCPBridge:
                     "method": "initialize",
                     "params": {
                         "protocolVersion": "2025-03-26",
-                        "clientInfo": {"name": "faka-mcp-stdio-selftest", "version": "2.0.0"},
+                        "clientInfo": {"name": "faka-mcp-stdio-selftest", "version": "2.1.0"},
                     },
                 },
             ),
@@ -158,7 +169,10 @@ class FakaMCPBridge:
                 if status not in (200, 202, 204):
                     print(f"[FAIL] {label}: HTTP {status}", file=sys.stderr)
                     return 1
-                print(f"[OK] {label}: HTTP {status} session={self.session_id}")
+                print(
+                    f"[OK] {label}: HTTP {status} session={self.session_id} "
+                    f"auth={self.last_auth_status or 'n/a'} prefix={self.last_key_prefix or '-'}"
+                )
                 continue
             if status != 200:
                 print(f"[FAIL] {label}: HTTP {status} {body.decode('utf-8', 'replace')[:200]}", file=sys.stderr)
@@ -180,7 +194,8 @@ class FakaMCPBridge:
             else:
                 print(
                     f"[OK] {label}: protocol={res.get('protocolVersion')} "
-                    f"server={res.get('serverInfo', {}).get('name')}@{res.get('serverInfo', {}).get('version')}"
+                    f"server={res.get('serverInfo', {}).get('name')}@{res.get('serverInfo', {}).get('version')} "
+                    f"auth={self.last_auth_status or 'n/a'}"
                 )
         self.close_session()
         return 0
@@ -193,11 +208,16 @@ def main() -> int:
         default=os.environ.get("FAKA_MCP_ENDPOINT", DEFAULT_ENDPOINT),
         help=f"Remote MCP Streamable HTTP endpoint (default: {DEFAULT_ENDPOINT})",
     )
+    parser.add_argument(
+        "--api-key",
+        default=os.environ.get("FAKA_MCP_KEY", ""),
+        help="Personal MCP Bearer key obtained via Google login on https://faka.wawlp.com/mcp",
+    )
     parser.add_argument("--timeout", type=float, default=25.0, help="HTTP timeout in seconds")
     parser.add_argument("--self-test", action="store_true", help="Verify connectivity and list capabilities")
     args = parser.parse_args()
 
-    bridge = FakaMCPBridge(endpoint=args.endpoint, timeout=args.timeout)
+    bridge = FakaMCPBridge(endpoint=args.endpoint, api_key=args.api_key, timeout=args.timeout)
     if args.self_test:
         return bridge.self_test()
     return bridge.serve_stdio()
