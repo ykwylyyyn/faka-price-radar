@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.ykwylyyyn/faka-price-radar",
+  "title": "卡链通 · 比价雷达 MCP Server (faka.wawlp.com)",
+  "description": "Free, no-auth, read-only MCP server for real-time Chinese digital-goods & AI subscription price comparison across 4,200+ card shops (ChatGPT Plus/Pro, Claude Pro/Max, Gemini Ultra, Cursor, Netflix, Gmail), official global low-price regions, 24h price drops/restocks, scam blacklist checks, and AI error troubleshooting.",
+  "version": "2.0.0",
+  "websiteUrl": "https://faka.wawlp.com/mcp",
+  "repository": {
+    "url": "https://github.com/ykwylyyyn/faka-price-radar",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://faka.wawlp.com/mcp"
+    }
+  ]
+}
