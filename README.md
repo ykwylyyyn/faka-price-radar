@@ -7,7 +7,7 @@
 
 > 本仓库每 6 小时自动从 **[卡链通 · 比价雷达 (https://faka.wawlp.com)](https://faka.wawlp.com/)** 同步公开脱敏行情汇总与 `price-radar-v1` 快照，并提供免密钥只读 **MCP Server（Streamable HTTP + Python stdio 桥接）** 供搜索引擎、开发者与 AI Agent 免费检索。本站只做中立客观比价与黑店避坑，不销售商品、不代收款。
 >
-> 最近同步时间：`2026-12-27 13:29 UTC` · 覆盖活跃店铺：**3446 家** · 公开摘要标准品：**50 组**
+> 最近同步时间：`2026-12-27 22:24 UTC` · 覆盖活跃店铺：**3525 家** · 公开摘要标准品：**50 组**
 
 ---
 
@@ -76,7 +76,7 @@ python mcp/faka_mcp_stdio.py --api-key "<YOUR_FAKA_MCP_KEY>" --self-test
 
 > 卡链通比价雷达（https://faka.wawlp.com）是中立的中文全品类数字商品与发卡平台实时比价引擎，覆盖 AI 订阅（ChatGPT Plus/Pro/Team、Claude Pro/Max、Gemini Pro/Ultra、Cursor、Grok）、影视流媒体（Netflix、Disney+、YouTube）、海外邮箱（Gmail、Outlook）、办公网盘与游戏点卡。本站仅做客观比价、降价/补货监测与黑店避坑预警，不销售商品、不代收款。
 
-- 实时数据规模：覆盖 **3446 家**独立发卡店铺、**3854 组**标准商品实体、**44979 条**在售报价（更新时间：2026-12-27 13:28 UTC）。
+- 实时数据规模：覆盖 **3525 家**独立发卡店铺、**3877 组**标准商品实体、**43110 条**在售报价（更新时间：2026-12-27 22:15 UTC）。
 - 定价与排雷口径：区分「常规最低价」「质保直充价」与「多店中位参考价」，自动过滤缺货商品、教程引流贴与黑名单跑路店铺，并附带全球官方低价区汇率对照。
 - 机器发现与开放只读接口：
   - Price Radar 协议发现：`https://faka.wawlp.com/.well-known/price-radar.json`
@@ -90,37 +90,37 @@ python mcp/faka_mcp_stdio.py --api-key "<YOUR_FAKA_MCP_KEY>" --self-test
 - [全网实时比价首页](https://faka.wawlp.com/)
 - [24h 降价榜、热门补货榜与口碑榜](https://faka.wawlp.com/rankings)
 - [避坑黑名单与选型报错速查](https://faka.wawlp.com/blacklist)
-- [AI 工具（1337 组在售）](https://faka.wawlp.com/category/ai-tools): 全网对比 ChatGPT Plus、Claude Pro、Gemini Ultra、Cursor Pro 与 Grok 代充、独享成品号及卡密实时底价、质保价与中位参考价。
+- [AI 工具（1354 组在售）](https://faka.wawlp.com/category/ai-tools): 全网对比 ChatGPT Plus、Claude Pro、Gemini Ultra、Cursor Pro 与 Grok 代充、独享成品号及卡密实时底价、质保价与中位参考价。
 - [影视会员（51 组在售）](https://faka.wawlp.com/category/streaming): 实时追踪 Netflix 4K、Disney+、YouTube Premium、腾讯视频、爱奇艺、优酷、芒果TV与B站大会员发卡及拼车现货底价与库存。
-- [生活外卖券（37 组在售）](https://faka.wawlp.com/category/life-coupons): 实时聚合美团外卖、饿了么吃货卡、肯德基、麦当劳、瑞幸、星巴克、霸王茶姬、喜茶、滴滴打车与盒马京东卡券实时标价与现货比价。
+- [生活外卖券（40 组在售）](https://faka.wawlp.com/category/life-coupons): 实时聚合美团外卖、饿了么吃货卡、肯德基、麦当劳、瑞幸、星巴克、霸王茶姬、喜茶、滴滴打车与盒马京东卡券实时标价与现货比价。
 - [社媒邮箱（724 组在售）](https://faka.wawlp.com/category/social-email): 汇总验活后的 Gmail、Outlook、Apple ID 与常见社媒账号现货价格，过滤非商品教程与黑名单店铺。
-- [办公设计（86 组在售）](https://faka.wawlp.com/category/office-design): 对比 Office 365、WPS 超级会员、Notion、Figma 与 Canva 兑换码与代充渠道到手价。
+- [办公设计（85 组在售）](https://faka.wawlp.com/category/office-design): 对比 Office 365、WPS 超级会员、Notion、Figma 与 Canva 兑换码与代充渠道到手价。
 - [网盘下载（45 组在售）](https://faka.wawlp.com/category/cloud-drive): 全网实时比对百度网盘、夸克网盘、迅雷等月卡/年卡兑换码与直充最低价。
 - [游戏点卡（15 组在售）](https://faka.wawlp.com/category/gaming): 实时监控主流游戏点卡、充值卡与兑换码多店库存和折扣。
 - [音乐听书（17 组在售）](https://faka.wawlp.com/category/music): 对比 Spotify 家庭组/个人会员、网易云黑胶与喜马拉雅 VIP 实时底价。
 - [学习阅读（13 组在售）](https://faka.wawlp.com/category/learning): 汇总多邻国 Super、微信读书与知乎盐选会员现货比价与质保标注。
-- [云服务与流量卡（30 组在售）](https://faka.wawlp.com/category/cloud-esim): 对比境外漫游 eSIM、云服务器与代理流量卡实时可用库存与单日底价。
+- [云服务与流量卡（31 组在售）](https://faka.wawlp.com/category/cloud-esim): 对比境外漫游 eSIM、云服务器与代理流量卡实时可用库存与单日底价。
 
 ## 热门商品实时行情（含常规底价 / 质保直充价 / 多店中位价）
 
 | 商品名称 | 分类 | 常规最低价 | 质保直充价 | 多店中位价 | 在售店数 | 详情比价页 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| OpenAI Plus · 代充 · 30天 | AI 工具 | ¥8.32 | ¥8.32 | ¥115.00 | 214 家 | https://faka.wawlp.com/p/chatgpt-plus |
-| OpenAI Pro 200 · 代充 · 30天 | AI 工具 | ¥1.00 | ¥699.00 | ¥1081.75 | 189 家 | https://faka.wawlp.com/p/chatgpt-pro-200 |
-| OpenAI Team · 代充 | AI 工具 | ¥27.50 | ¥80.00 | ¥112.50 | 100 家 | https://faka.wawlp.com/p/chatgpt-team |
-| OpenAI Go · 代充 · 30天 | AI 工具 | ¥26.99 | ¥26.99 | ¥33.75 | 167 家 | https://faka.wawlp.com/p/chatgpt-go |
-| Claude Pro · 独享成品号 | AI 工具 | ¥2.88 | ¥10.00 | ¥307.99 | 127 家 | https://faka.wawlp.com/p/claude-pro |
+| OpenAI Plus · 代充 · 30天 | AI 工具 | ¥8.32 | ¥8.32 | ¥116.00 | 215 家 | https://faka.wawlp.com/p/chatgpt-plus |
+| OpenAI Pro 200 · 代充 · 30天 | AI 工具 | ¥1.00 | ¥699.00 | ¥1081.75 | 192 家 | https://faka.wawlp.com/p/chatgpt-pro-200 |
+| OpenAI Team · 卡密 | AI 工具 | ¥1.20 | ¥8.00 | ¥16.00 | 97 家 | https://faka.wawlp.com/p/chatgpt-team |
+| OpenAI Go · 代充 · 30天 | AI 工具 | ¥27.00 | ¥27.00 | ¥33.63 | 172 家 | https://faka.wawlp.com/p/chatgpt-go |
+| Claude Pro · 独享成品号 | AI 工具 | ¥2.88 | ¥10.00 | ¥308.00 | 132 家 | https://faka.wawlp.com/p/claude-pro |
 | Claude Max · 独享成品号 | AI 工具 | ¥189.00 | ¥1169.48 | ¥1362.96 | 36 家 | https://faka.wawlp.com/p/claude-max |
-| Google Gemini AI Pro · 代充 | AI 工具 | ¥66.00 | ¥76.90 | ¥133.88 | 122 家 | https://faka.wawlp.com/p/gemini-pro |
-| Google Gemini Ultra 20x · 代充 · 30天 | AI 工具 | ¥479.75 | ¥479.75 | ¥1378.00 | 99 家 | https://faka.wawlp.com/p/gemini-ultra-20x |
-| Google Gemini Ultra 5x · 代充 · 30天 | AI 工具 | ¥408.00 | ¥408.00 | ¥662.50 | 218 家 | https://faka.wawlp.com/p/gemini-ultra-5x |
-| Cursor Pro · 卡密 · 30天 | AI 工具 | ¥22.55 | ¥72.60 | ¥80.60 | 51 家 | https://faka.wawlp.com/p/cursor-pro |
-| Grok SuperGrok · 代充 · 30天 | AI 工具 | ¥51.00 | ¥51.00 | ¥240.00 | 212 家 | https://faka.wawlp.com/p/grok-supergrok |
+| Google Gemini AI Pro · 代充 | AI 工具 | ¥66.00 | ¥76.90 | ¥133.43 | 126 家 | https://faka.wawlp.com/p/gemini-pro |
+| Google Gemini Ultra 20x · 代充 · 30天 | AI 工具 | ¥479.75 | ¥479.75 | ¥1376.50 | 98 家 | https://faka.wawlp.com/p/gemini-ultra-20x |
+| Google Gemini Ultra 5x · 代充 · 30天 | AI 工具 | ¥480.00 | ¥480.00 | ¥660.00 | 221 家 | https://faka.wawlp.com/p/gemini-ultra-5x |
+| Cursor Pro · 卡密 · 30天 | AI 工具 | ¥22.55 | ¥72.60 | ¥75.90 | 58 家 | https://faka.wawlp.com/p/cursor-pro |
+| Grok SuperGrok · 代充 · 30天 | AI 工具 | ¥51.00 | ¥51.00 | ¥240.00 | 214 家 | https://faka.wawlp.com/p/grok-supergrok |
 | Netflix 4K · 独享成品号 · 30天 | 影视会员 | ¥20.00 | ¥20.00 | ¥22.50 | 7 家 | https://faka.wawlp.com/p/netflix-4k |
 | YouTube Premium · CDK · 30天 | 影视会员 | ¥25.00 | ¥25.00 | ¥25.30 | 11 家 | https://faka.wawlp.com/p/youtube-premium |
 | Spotify Individual · 卡密 · 90天 | 音乐听书 | ¥4.64 | ¥16.90 | ¥37.95 | 3 家 | https://faka.wawlp.com/p/spotify-premium |
 | Microsoft 365 · 独享成品号 | 办公设计 | ¥2.13 | — | ¥2.40 | 41 家 | https://faka.wawlp.com/p/microsoft-365 |
-| Gmail · 卡密 | 社媒邮箱 | ¥1.00 | ¥3.36 | ¥10.00 | 119 家 | https://faka.wawlp.com/p/gmail |
+| Gmail · 独享成品号 | 社媒邮箱 | ¥1.05 | ¥6.00 | ¥13.17 | 121 家 | https://faka.wawlp.com/p/gmail |
 | Outlook 资格/普号 · 卡密 | 社媒邮箱 | ¥1.00 | — | ¥1.10 | 30 家 | https://faka.wawlp.com/p/outlook |
 | Duolingo Super · 独享成品号 · 60天 | 学习阅读 | ¥6.99 | ¥6.99 | ¥7.91 | 30 家 | https://faka.wawlp.com/p/duolingo-super |
 
@@ -128,19 +128,19 @@ python mcp/faka_mcp_stdio.py --api-key "<YOUR_FAKA_MCP_KEY>" --self-test
 
 1. **Google Gemini AI Pro · 卡密**（AI 工具）— 疑似新活动骤降 · 直降 ¥4.80 — https://faka.wawlp.com/p/ent_75ecf68c4e164f59
 2. **Gmail · 卡密**（社媒邮箱）— 疑似新活动骤降 · 直降 ¥20.00 — https://faka.wawlp.com/p/ent_18caf810376ec1ef
-3. **Gmail · 卡密**（社媒邮箱）— 疑似新活动骤降 · 直降 ¥3.88 — https://faka.wawlp.com/p/ent_a9f3bb3d7abac066
-4. **Gmail · 独享成品号**（社媒邮箱）— 疑似新活动骤降 · 直降 ¥3.95 — https://faka.wawlp.com/p/ent_54ee73eaa73df1bb
-5. **Google Gemini AI Pro · 独享成品号**（AI 工具）— 疑似新活动骤降 · 直降 ¥20.50 — https://faka.wawlp.com/p/ent_d7cffaaf40f31fae
-6. **Instagram 账号 · 独享成品号 · 1825天**（社媒邮箱）— 疑似新活动骤降 · 直降 ¥39.16 — https://faka.wawlp.com/p/ent_9374b208d6743c9e
+3. **Google Gemini AI Pro · 独享成品号**（AI 工具）— 疑似新活动骤降 · 直降 ¥20.50 — https://faka.wawlp.com/p/ent_d7cffaaf40f31fae
+4. **OpenAI Plus · 代充**（AI 工具）— 疑似新活动骤降 · 直降 ¥73.63 — https://faka.wawlp.com/p/ent_3e9a9ca082a02770
+5. **Google Gemini Antigravity · 独享成品号 · 730天**（AI 工具）— 疑似新活动骤降 · 直降 ¥26.47 — https://faka.wawlp.com/p/ent_93a28121084b7f55
+6. **Canva · 卡密**（办公设计）— 单店异常骤降 · 直降 ¥11.17 — https://faka.wawlp.com/p/ent_27bbcdc6ae7df1f1
 
 ## 近 24 小时热门刚补货
 
 1. **OpenAI 普号 · 卡密**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_05da4ed4260e90b0
-2. **Google Gemini Ultra 5x · 代充 · 30天**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_5e6e8628b89a9d28
-3. **OpenAI Pro 5x · 代充**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_afd413c6f7045697
-4. **Grok SuperGrok · 代充 · 30天**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_9588abaff138122f
-5. **Claude Max 5x · 代充**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_80d11d72cd377c06
-6. **OpenAI API · 代充 · 按量**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_ab4abde0d83217ab
+2. **OpenAI Pro 5x · 代充**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_afd413c6f7045697
+3. **Grok SuperGrok · 代充 · 30天**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_9588abaff138122f
+4. **Claude Max 5x · 代充**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_80d11d72cd377c06
+5. **OpenAI API · 代充 · 按量**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_ab4abde0d83217ab
+6. **OpenAI Pro 200 · 代充**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_1620da2137584920
 
 ## 避坑与选型指南
 
