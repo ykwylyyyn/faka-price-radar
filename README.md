@@ -1,0 +1,107 @@
+# 卡链通 · 比价雷达（faka.wawlp.com）— 2026 全网发卡平台与 AI 订阅实时比价公开数据
+
+[![在线实时比价](https://img.shields.io/badge/在线比价-faka.wawlp.com-2563eb?style=flat-square)](https://faka.wawlp.com/)
+[![价格协议](https://img.shields.io/badge/协议-price--radar--v1-10b981?style=flat-square)](https://faka.wawlp.com/.well-known/price-radar.json)
+[![AI Agent 索引](https://img.shields.io/badge/Agent-llms.txt-6366f1?style=flat-square)](https://faka.wawlp.com/llms.txt)
+[![只读 MCP](https://img.shields.io/badge/MCP-faka.wawlp.com%2Fmcp-0f172a?style=flat-square)](https://faka.wawlp.com/mcp)
+
+> 本仓库每 6 小时自动从 **[卡链通 · 比价雷达 (https://faka.wawlp.com)](https://faka.wawlp.com/)** 同步公开脱敏行情汇总与 `price-radar-v1` 快照，供搜索引擎、开发者与 AI Agent 免费检索。本站只做中立客观比价与黑店避坑，不销售商品、不代收款。
+>
+> 最近同步时间：`2026-12-27 05:55 UTC` · 覆盖活跃店铺：**4262 家** · 公开摘要标准品：**50 组**
+
+---
+
+# 卡链通 · 比价雷达 (faka.wawlp.com)
+
+> 卡链通比价雷达（https://faka.wawlp.com）是中立的中文全品类数字商品与发卡平台实时比价引擎，覆盖 AI 订阅（ChatGPT Plus/Pro/Team、Claude Pro/Max、Gemini Pro/Ultra、Cursor、Grok）、影视流媒体（Netflix、Disney+、YouTube）、海外邮箱（Gmail、Outlook）、办公网盘与游戏点卡。本站仅做客观比价、降价/补货监测与黑店避坑预警，不销售商品、不代收款。
+
+- 实时数据规模：覆盖 **4262 家**独立发卡店铺、**3857 组**标准商品实体、**42538 条**在售报价（更新时间：2026-12-27 05:54 UTC）。
+- 定价与排雷口径：区分「常规最低价」「质保直充价」与「多店中位参考价」，自动过滤缺货商品、教程引流贴与黑名单跑路店铺，并附带全球官方低价区汇率对照。
+- 机器发现与开放只读接口：
+  - Price Radar 协议发现：`https://faka.wawlp.com/.well-known/price-radar.json`
+  - 最新结构化价格快照：`https://faka.wawlp.com/data/latest.json`
+  - 全量行情手册：`https://faka.wawlp.com/llms-full.txt`
+  - 只读 MCP 智能体接口：`https://faka.wawlp.com/mcp`（支持 `search_compare_prices` / `get_price_drops_and_restocks` / `check_merchant_risk`）
+  - 任意商品落地页加 `.md` 后缀或带 `Accept: text/markdown` 可直出低 Token Markdown 表格（例：`https://faka.wawlp.com/p/chatgpt-plus.md`）。
+
+## 核心频道入口
+
+- [全网实时比价首页](https://faka.wawlp.com/)
+- [24h 降价榜、热门补货榜与口碑榜](https://faka.wawlp.com/rankings)
+- [避坑黑名单与选型报错速查](https://faka.wawlp.com/blacklist)
+- [AI 工具（1327 组在售）](https://faka.wawlp.com/category/ai-tools): 全网对比 ChatGPT Plus、Claude Pro、Gemini Ultra、Cursor Pro 与 Grok 代充、独享成品号及卡密实时底价、质保价与中位参考价。
+- [影视会员（44 组在售）](https://faka.wawlp.com/category/streaming): 实时追踪 Netflix 4K、Disney+、YouTube Premium、爱奇艺与腾讯视频发卡及拼车现货底价与库存。
+- [社媒邮箱（747 组在售）](https://faka.wawlp.com/category/social-email): 汇总验活后的 Gmail、Outlook、Apple ID 与常见社媒账号现货价格，过滤非商品教程与黑名单店铺。
+- [办公设计（86 组在售）](https://faka.wawlp.com/category/office-design): 对比 Office 365、WPS 超级会员、Notion、Figma 与 Canva 兑换码与代充渠道到手价。
+- [网盘下载（39 组在售）](https://faka.wawlp.com/category/cloud-drive): 全网实时比对百度网盘、夸克网盘、迅雷等月卡/年卡兑换码与直充最低价。
+- [游戏点卡（16 组在售）](https://faka.wawlp.com/category/gaming): 实时监控主流游戏点卡、充值卡与兑换码多店库存和折扣。
+- [音乐听书（17 组在售）](https://faka.wawlp.com/category/music): 对比 Spotify 家庭组/个人会员、网易云黑胶与喜马拉雅 VIP 实时底价。
+- [学习阅读（14 组在售）](https://faka.wawlp.com/category/learning): 汇总多邻国 Super、微信读书与知乎盐选会员现货比价与质保标注。
+- [云服务与流量卡（41 组在售）](https://faka.wawlp.com/category/cloud-esim): 对比境外漫游 eSIM、云服务器与代理流量卡实时可用库存与单日底价。
+
+## 热门商品实时行情（含常规底价 / 质保直充价 / 多店中位价）
+
+| 商品名称 | 分类 | 常规最低价 | 质保直充价 | 多店中位价 | 在售店数 | 详情比价页 |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| OpenAI Plus · 代充 · 30天 | AI 工具 | ¥8.40 | ¥8.40 | ¥116.32 | 210 家 | https://faka.wawlp.com/p/chatgpt-plus |
+| OpenAI Pro 200 · 代充 · 30天 | AI 工具 | ¥1.01 | ¥705.99 | ¥1098.88 | 189 家 | https://faka.wawlp.com/p/chatgpt-pro-200 |
+| OpenAI Team · 代充 | AI 工具 | ¥27.78 | ¥80.80 | ¥113.63 | 104 家 | https://faka.wawlp.com/p/chatgpt-team |
+| OpenAI Go · 代充 · 30天 | AI 工具 | ¥27.27 | ¥27.27 | ¥34.09 | 173 家 | https://faka.wawlp.com/p/chatgpt-go |
+| Claude Pro · 代充 · 30天 | AI 工具 | ¥129.28 | ¥136.35 | ¥169.68 | 131 家 | https://faka.wawlp.com/p/claude-pro |
+| Claude Max · 独享成品号 | AI 工具 | ¥190.89 | ¥1181.17 | ¥1296.08 | 36 家 | https://faka.wawlp.com/p/claude-max |
+| Google Gemini AI Pro · 代充 | AI 工具 | ¥69.68 | ¥77.67 | ¥135.62 | 124 家 | https://faka.wawlp.com/p/gemini-pro |
+| Google Gemini Ultra 20x · 代充 · 30天 | AI 工具 | ¥484.55 | ¥484.55 | ¥1391.78 | 98 家 | https://faka.wawlp.com/p/gemini-ultra-20x |
+| Google Gemini Ultra 5x · 代充 · 30天 | AI 工具 | ¥412.08 | ¥412.08 | ¥672.66 | 209 家 | https://faka.wawlp.com/p/gemini-ultra-5x |
+| Cursor Pro · 卡密 · 30天 | AI 工具 | ¥22.78 | ¥73.33 | ¥83.10 | 55 家 | https://faka.wawlp.com/p/cursor-pro |
+| Grok SuperGrok · 代充 · 30天 | AI 工具 | ¥51.51 | ¥51.51 | ¥242.40 | 214 家 | https://faka.wawlp.com/p/grok-supergrok |
+| Netflix 4K · 独享成品号 · 30天 | 影视会员 | ¥20.20 | ¥20.20 | ¥22.73 | 7 家 | https://faka.wawlp.com/p/netflix-4k |
+| YouTube Premium · CDK · 30天 | 影视会员 | ¥25.25 | ¥25.25 | ¥25.55 | 11 家 | https://faka.wawlp.com/p/youtube-premium |
+| Spotify Individual · 卡密 · 90天 | 音乐听书 | ¥4.69 | ¥17.07 | ¥38.33 | 3 家 | https://faka.wawlp.com/p/spotify-premium |
+| Microsoft 365 · 独享成品号 | 办公设计 | ¥2.15 | — | ¥2.42 | 41 家 | https://faka.wawlp.com/p/microsoft-365 |
+| Gmail · 卡密 | 社媒邮箱 | ¥1.01 | ¥3.39 | ¥10.10 | 127 家 | https://faka.wawlp.com/p/gmail |
+| Outlook 资格/普号 · 卡密 | 社媒邮箱 | ¥1.01 | — | ¥1.11 | 30 家 | https://faka.wawlp.com/p/outlook |
+| Duolingo Super · 独享成品号 · 60天 | 学习阅读 | ¥7.06 | ¥7.06 | ¥7.99 | 30 家 | https://faka.wawlp.com/p/duolingo-super |
+
+## 近 24 小时异常降价精选
+
+1. **Google Gemini AI Pro · 卡密**（AI 工具）— 疑似新活动骤降 · 直降 ¥4.85 — https://faka.wawlp.com/p/ent_75ecf68c4e164f59
+2. **Gmail · 卡密**（社媒邮箱）— 疑似新活动骤降 · 直降 ¥3.92 — https://faka.wawlp.com/p/ent_a9f3bb3d7abac066
+3. **Gmail · 卡密**（社媒邮箱）— 疑似新活动骤降 · 直降 ¥20.06 — https://faka.wawlp.com/p/ent_18caf810376ec1ef
+4. **Gmail · 独享成品号**（社媒邮箱）— 疑似新活动骤降 · 直降 ¥3.99 — https://faka.wawlp.com/p/ent_54ee73eaa73df1bb
+5. **Google Gemini AI Pro · 独享成品号**（AI 工具）— 疑似新活动骤降 · 直降 ¥20.70 — https://faka.wawlp.com/p/ent_d7cffaaf40f31fae
+6. **Instagram 账号 · 独享成品号 · 1825天**（社媒邮箱）— 疑似新活动骤降 · 直降 ¥39.55 — https://faka.wawlp.com/p/ent_9374b208d6743c9e
+
+## 近 24 小时热门刚补货
+
+1. **OpenAI 普号 · 卡密**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_05da4ed4260e90b0
+2. **OpenAI Pro 5x · 代充**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_afd413c6f7045697
+3. **Grok SuperGrok · 代充 · 30天**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_9588abaff138122f
+4. **OpenAI Plus · 代充 · 30天**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_3db9c13f8c42a6ce
+5. **Claude Max 5x · 代充**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_80d11d72cd377c06
+6. **OpenAI Plus · 代充 · 30天**（AI 工具）— 刚补货 — https://faka.wawlp.com/p/ent_938cf04e331e6aca
+
+## 避坑与选型指南
+
+- [ChatGPT Plus 购买避坑指南：为什么有的卖 ¥20 有的卖 ¥120？](https://faka.wawlp.com/guides/chatgpt-plus-buying-guide): 拆解拼车车位、低价区成品号与本人直充带质保三档价差原因，教你结合常规底价、质保直充价与多店中位价避免踩坑。
+- [发卡网四种交付形态全解析：本人直充、独享成品号、卡密与拼车怎么选](https://faka.wawlp.com/guides/delivery-types-explained): 从封号风险、质保周期、是否保留个人对话记录与适用人群四个维度，横向对比数字商品常见交付方式。
+- [AI 订阅高频报错速查手册：403 / 429 / TOS_VIOLATION / 绑卡被拒 / 掉车排查](https://faka.wawlp.com/guides/ai-error-codes): 汇总 OpenAI、Claude、Gemini、Cursor 常见风控与报错原因及买家应对方案，快速定位节点、额度与售后问题。
+- [Google Gemini AI Pro / Ultra 5x / Ultra 20x 规格区别与比价攻略](https://faka.wawlp.com/guides/gemini-ultra-buying-guide): 理清 Google One AI 订阅不同档位权益、官方低价区汇率折算与发卡代充/成品号选购要点。
+- [Claude Pro 与 Claude Max 稳定防封指南与合规直充比价](https://faka.wawlp.com/guides/claude-pro-max-guide): 解析 Anthropic 账号风控触发点、纯净住宅节点要求以及优先筛选标注全程质保的商家方法。
+- [Netflix / Disney+ / YouTube / Spotify 合租拼车与发卡避坑要点](https://faka.wawlp.com/guides/streaming-sharing-guide): 对比合租家庭组车位与独享号优缺点，关注同住验证、掉车补拉时效与官方低价区参考基准。
+
+## 官方交流与线报渠道
+
+- 微信公众号：**AI线报评测官**（每日推送 AI 史低降价、稀缺补货与黑店预警）
+- 小红书：**AI工具实测官**（AI 工具横向实测、订阅避坑与省钱攻略）
+
+---
+
+## 面向开发者与 AI Agent 的开放接入方式
+
+1. **LLMs 索引**：[`https://faka.wawlp.com/llms.txt`](https://faka.wawlp.com/llms.txt) / [`https://faka.wawlp.com/llms-full.txt`](https://faka.wawlp.com/llms-full.txt)（本仓库备份见 [`docs/prices-full.md`](./docs/prices-full.md)）
+2. **标准 `price-radar-v1` JSON 快照**：[`https://faka.wawlp.com/.well-known/price-radar.json`](https://faka.wawlp.com/.well-known/price-radar.json) -> [`https://faka.wawlp.com/data/latest.json`](https://faka.wawlp.com/data/latest.json)（本仓库备份见 [`data/snapshot.json`](./data/snapshot.json)）
+3. **免密钥只读 MCP Server**：`POST https://faka.wawlp.com/mcp`
+   - `search_compare_prices(query, category?, limit?)`：查询实时常规底价、质保直充价与多店中位价
+   - `get_price_drops_and_restocks(board?, limit?)`：获取 24 小时异常降价榜与热门刚补货
+   - `check_merchant_risk(query)`：查询公开黑店避坑预警名单
+4. **低 Token Markdown 内容协商**：任意商品页加 `.md` 后缀（如 [`https://faka.wawlp.com/p/chatgpt-plus.md`](https://faka.wawlp.com/p/chatgpt-plus.md)）或携带 `Accept: text/markdown` 请求头直出 Markdown 表格。
