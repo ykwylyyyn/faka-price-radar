@@ -1,8 +1,8 @@
 {
   "schema_version": "price-radar-v1",
-  "snapshot_id": "faka-20261227T0649Z",
-  "generated_at": "2026-12-27T06:49:37.943375732Z",
-  "published_at": "2026-12-27T06:49:37.943375732Z",
+  "snapshot_id": "faka-20261227T0814Z",
+  "generated_at": "2026-12-27T08:14:00.748229189Z",
+  "published_at": "2026-12-27T08:14:00.748229189Z",
   "stale": false,
   "ranking_policy_version": "2026-01-desensitized-v1",
   "snapshot_url": "https://faka.wawlp.com/data/snapshot.json",

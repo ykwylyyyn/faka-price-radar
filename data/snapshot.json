@@ -1,10 +1,10 @@
 {
   "schema_version": "price-radar-v1",
-  "snapshot_id": "faka-20261227T0649Z",
+  "snapshot_id": "faka-20261227T0814Z",
   "site_name": "卡链通 · 比价雷达",
   "site_url": "https://faka.wawlp.com",
-  "generated_at": "2026-12-27T06:49:37.943375732Z",
-  "published_at": "2026-12-27T06:49:37.943375732Z",
+  "generated_at": "2026-12-27T08:14:00.748229189Z",
+  "published_at": "2026-12-27T08:14:00.748229189Z",
   "stale": false,
   "ranking_policy_version": "2026-01-desensitized-v1",
   "active_shop_count": 4262,

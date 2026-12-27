@@ -40,18 +40,22 @@ def main() -> int:
 
 ---
 
-## 快速接入只读 MCP Server（免密钥 · 7 工具 + 4 资源 + 2 提示模板）
+## 快速接入只读 MCP Server（登录领个人密钥 · 7 工具 + 4 资源 + 2 提示模板）
 
-- **远程端点（Streamable HTTP `2025-03-26` & `2024-11-05`）**：[`https://faka.wawlp.com/mcp`](https://faka.wawlp.com/mcp)（浏览器打开含交互式配置生成与在线试调）
+- **网站比价免登录浏览；调用 MCP 协议需先访问 [`https://faka.wawlp.com/mcp`](https://faka.wawlp.com/mcp) 免费注册/登录账号，系统将自动签发个人专属密钥（`fk_mcp_...`）并填充下方配置**
+- **远程端点（Streamable HTTP `2025-03-26` & `2024-11-05`）**：[`https://faka.wawlp.com/mcp`](https://faka.wawlp.com/mcp)
 - **发现清单**：[`https://faka.wawlp.com/.well-known/mcp.json`](https://faka.wawlp.com/.well-known/mcp.json) · MCP Registry 元数据见 [`server.json`](./server.json)
 
-### 1. Cursor / Windsurf / Antigravity / VS Code（Streamable HTTP 直连）
+### 1. Cursor / Windsurf / Antigravity / VS Code（Streamable HTTP + Bearer 密钥）
 
 ```json
 {{
   "mcpServers": {{
     "faka-compare-radar": {{
-      "url": "https://faka.wawlp.com/mcp"
+      "url": "https://faka.wawlp.com/mcp",
+      "headers": {{
+        "Authorization": "Bearer <YOUR_FAKA_MCP_KEY>"
+      }}
     }}
   }}
 }}
@@ -60,7 +64,7 @@ def main() -> int:
 ### 2. Claude Code CLI
 
 ```bash
-claude mcp add --transport http faka-compare-radar https://faka.wawlp.com/mcp
+claude mcp add --transport http faka-compare-radar https://faka.wawlp.com/mcp --header "Authorization: Bearer <YOUR_FAKA_MCP_KEY>"
 ```
 
 ### 3. Claude Desktop（`mcp-remote` 或零依赖 Python stdio 桥接）
@@ -70,7 +74,7 @@ claude mcp add --transport http faka-compare-radar https://faka.wawlp.com/mcp
   "mcpServers": {{
     "faka-compare-radar": {{
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://faka.wawlp.com/mcp"]
+      "args": ["-y", "mcp-remote", "https://faka.wawlp.com/mcp", "--header", "Authorization: Bearer <YOUR_FAKA_MCP_KEY>"]
     }}
   }}
 }}
@@ -79,7 +83,7 @@ claude mcp add --transport http faka-compare-radar https://faka.wawlp.com/mcp
 无 Node.js 环境可直接运行本仓库内置零依赖桥接脚本 [`mcp/faka_mcp_stdio.py`](./mcp/faka_mcp_stdio.py)：
 
 ```bash
-python mcp/faka_mcp_stdio.py --self-test
+python mcp/faka_mcp_stdio.py --api-key "<YOUR_FAKA_MCP_KEY>" --self-test
 ```
 
 ### 内置 MCP 能力清单

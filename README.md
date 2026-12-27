@@ -7,22 +7,26 @@
 
 > 本仓库每 6 小时自动从 **[卡链通 · 比价雷达 (https://faka.wawlp.com)](https://faka.wawlp.com/)** 同步公开脱敏行情汇总与 `price-radar-v1` 快照，并提供免密钥只读 **MCP Server（Streamable HTTP + Python stdio 桥接）** 供搜索引擎、开发者与 AI Agent 免费检索。本站只做中立客观比价与黑店避坑，不销售商品、不代收款。
 >
-> 最近同步时间：`2026-12-27 06:50 UTC` · 覆盖活跃店铺：**4262 家** · 公开摘要标准品：**50 组**
+> 最近同步时间：`2026-12-27 08:14 UTC` · 覆盖活跃店铺：**4262 家** · 公开摘要标准品：**50 组**
 
 ---
 
-## 快速接入只读 MCP Server（免密钥 · 7 工具 + 4 资源 + 2 提示模板）
+## 快速接入只读 MCP Server（登录领个人密钥 · 7 工具 + 4 资源 + 2 提示模板）
 
-- **远程端点（Streamable HTTP `2025-03-26` & `2024-11-05`）**：[`https://faka.wawlp.com/mcp`](https://faka.wawlp.com/mcp)（浏览器打开含交互式配置生成与在线试调）
+- **网站比价免登录浏览；调用 MCP 协议需先访问 [`https://faka.wawlp.com/mcp`](https://faka.wawlp.com/mcp) 免费注册/登录账号，系统将自动签发个人专属密钥（`fk_mcp_...`）并填充下方配置**
+- **远程端点（Streamable HTTP `2025-03-26` & `2024-11-05`）**：[`https://faka.wawlp.com/mcp`](https://faka.wawlp.com/mcp)
 - **发现清单**：[`https://faka.wawlp.com/.well-known/mcp.json`](https://faka.wawlp.com/.well-known/mcp.json) · MCP Registry 元数据见 [`server.json`](./server.json)
 
-### 1. Cursor / Windsurf / Antigravity / VS Code（Streamable HTTP 直连）
+### 1. Cursor / Windsurf / Antigravity / VS Code（Streamable HTTP + Bearer 密钥）
 
 ```json
 {
   "mcpServers": {
     "faka-compare-radar": {
-      "url": "https://faka.wawlp.com/mcp"
+      "url": "https://faka.wawlp.com/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_FAKA_MCP_KEY>"
+      }
     }
   }
 }
@@ -31,7 +35,7 @@
 ### 2. Claude Code CLI
 
 ```bash
-claude mcp add --transport http faka-compare-radar https://faka.wawlp.com/mcp
+claude mcp add --transport http faka-compare-radar https://faka.wawlp.com/mcp --header "Authorization: Bearer <YOUR_FAKA_MCP_KEY>"
 ```
 
 ### 3. Claude Desktop（`mcp-remote` 或零依赖 Python stdio 桥接）
@@ -41,7 +45,7 @@ claude mcp add --transport http faka-compare-radar https://faka.wawlp.com/mcp
   "mcpServers": {
     "faka-compare-radar": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://faka.wawlp.com/mcp"]
+      "args": ["-y", "mcp-remote", "https://faka.wawlp.com/mcp", "--header", "Authorization: Bearer <YOUR_FAKA_MCP_KEY>"]
     }
   }
 }
@@ -50,7 +54,7 @@ claude mcp add --transport http faka-compare-radar https://faka.wawlp.com/mcp
 无 Node.js 环境可直接运行本仓库内置零依赖桥接脚本 [`mcp/faka_mcp_stdio.py`](./mcp/faka_mcp_stdio.py)：
 
 ```bash
-python mcp/faka_mcp_stdio.py --self-test
+python mcp/faka_mcp_stdio.py --api-key "<YOUR_FAKA_MCP_KEY>" --self-test
 ```
 
 ### 内置 MCP 能力清单
@@ -72,7 +76,7 @@ python mcp/faka_mcp_stdio.py --self-test
 
 > 卡链通比价雷达（https://faka.wawlp.com）是中立的中文全品类数字商品与发卡平台实时比价引擎，覆盖 AI 订阅（ChatGPT Plus/Pro/Team、Claude Pro/Max、Gemini Pro/Ultra、Cursor、Grok）、影视流媒体（Netflix、Disney+、YouTube）、海外邮箱（Gmail、Outlook）、办公网盘与游戏点卡。本站仅做客观比价、降价/补货监测与黑店避坑预警，不销售商品、不代收款。
 
-- 实时数据规模：覆盖 **4262 家**独立发卡店铺、**3857 组**标准商品实体、**42527 条**在售报价（更新时间：2026-12-27 06:49 UTC）。
+- 实时数据规模：覆盖 **4262 家**独立发卡店铺、**3857 组**标准商品实体、**42503 条**在售报价（更新时间：2026-12-27 08:13 UTC）。
 - 定价与排雷口径：区分「常规最低价」「质保直充价」与「多店中位参考价」，自动过滤缺货商品、教程引流贴与黑名单跑路店铺，并附带全球官方低价区汇率对照。
 - 机器发现与开放只读接口：
   - Price Radar 协议发现：`https://faka.wawlp.com/.well-known/price-radar.json`
