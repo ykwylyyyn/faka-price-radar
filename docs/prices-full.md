@@ -2,13 +2,13 @@
 
 > 卡链通比价雷达（https://faka.wawlp.com）是中立的中文全品类数字商品与发卡平台实时比价引擎，覆盖 AI 订阅（ChatGPT Plus/Pro/Team、Claude Pro/Max、Gemini Pro/Ultra、Cursor、Grok）、影视流媒体（Netflix、Disney+、YouTube）、海外邮箱（Gmail、Outlook）、办公网盘与游戏点卡。本站仅做客观比价、降价/补货监测与黑店避坑预警，不销售商品、不代收款。
 
-- 实时数据规模：覆盖 **4262 家**独立发卡店铺、**3857 组**标准商品实体、**42538 条**在售报价（更新时间：2026-12-27 05:54 UTC）。
+- 实时数据规模：覆盖 **4262 家**独立发卡店铺、**3857 组**标准商品实体、**42527 条**在售报价（更新时间：2026-12-27 06:49 UTC）。
 - 定价与排雷口径：区分「常规最低价」「质保直充价」与「多店中位参考价」，自动过滤缺货商品、教程引流贴与黑名单跑路店铺，并附带全球官方低价区汇率对照。
 - 机器发现与开放只读接口：
   - Price Radar 协议发现：`https://faka.wawlp.com/.well-known/price-radar.json`
   - 最新结构化价格快照：`https://faka.wawlp.com/data/latest.json`
   - 全量行情手册：`https://faka.wawlp.com/llms-full.txt`
-  - 只读 MCP 智能体接口：`https://faka.wawlp.com/mcp`（支持 `search_compare_prices` / `get_price_drops_and_restocks` / `check_merchant_risk`）
+  - 只读 MCP 智能体接口：`https://faka.wawlp.com/mcp`（发现清单：`https://faka.wawlp.com/.well-known/mcp.json`，免密钥支持 7 项只读工具：`search_compare_prices` / `get_product_detail` / `get_official_region_prices` / `get_price_drops_and_restocks` / `list_categories_and_overview` / `check_merchant_risk` / `lookup_ai_error_guide`，以及 Resources 与 Prompts）
   - 任意商品落地页加 `.md` 后缀或带 `Accept: text/markdown` 可直出低 Token Markdown 表格（例：`https://faka.wawlp.com/p/chatgpt-plus.md`）。
 
 ## 核心频道入口
