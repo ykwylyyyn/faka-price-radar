@@ -1,11 +1,11 @@
 {
   "schema_version": "price-radar-v1",
-  "snapshot_id": "faka-20261230T1939Z",
-  "generated_at": "2026-12-30T19:39:26.068071651Z",
-  "published_at": "2026-12-30T19:39:26.068071651Z",
+  "snapshot_id": "faka-20261231T0637Z",
+  "generated_at": "2026-12-31T06:37:58.036290797Z",
+  "published_at": "2026-12-31T06:37:58.036290797Z",
   "stale": false,
   "ranking_policy_version": "2026-01-desensitized-v1",
   "snapshot_url": "https://faka.wawlp.com/data/snapshot.json",
   "product_count": 50,
-  "active_shop_count": 3721
+  "active_shop_count": 0
 }
